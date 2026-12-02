@@ -30,7 +30,7 @@ const DataProvider = ({ children }) => {
         if (!isValid) {
           dispatch(logoutUser(token));
           dispatch(clearUserState());
-          navigate(api.loginUrl);
+          navigate(api.adminPrefix + api.loginUrl);
         }
       });
     }

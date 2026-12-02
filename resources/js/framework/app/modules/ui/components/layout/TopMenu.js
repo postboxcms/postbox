@@ -15,7 +15,7 @@ export const TopMenu = (props) => {
     const processLogout = () => {
         dispatch(logoutUser(token));
         props.state(false);
-        navigate(api.loginUrl);
+        navigate(api.adminPrefix + api.loginUrl);
     };
 
     React.useEffect(() => {
@@ -47,10 +47,10 @@ export const TopMenu = (props) => {
                     My account
                 </button>
                 <div className="my-1 border-t border-slate-200" />
-                <Link
-                    to={api.loginUrl}
-                    role="menuitem"
-                    onClick={processLogout}
+                    <Link
+                        to={api.adminPrefix + api.loginUrl}
+                        role="menuitem"
+                        onClick={processLogout}
                     className="flex items-center gap-3 rounded px-3 py-2 text-slate-700 hover:bg-slate-50"
                 >
                     <Icon name="fa-right-from-bracket" />

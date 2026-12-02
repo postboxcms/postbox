@@ -51,7 +51,7 @@ export default function Frameset(props) {
                 </nav>
             </aside>
             <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-                <header className="app-header z-20 flex h-16 shrink-0 items-center gap-3 border-b border-slate-200 px-4 shadow-sm">
+                <header className="z-20 flex h-16 shrink-0 items-center gap-3 border-slate-200 px-4 shadow-sm bg-white">
                     <button
                         type="button"
                         aria-label="Toggle navigation"
@@ -75,18 +75,18 @@ export default function Frameset(props) {
                     </button>
                     <TopMenu anchor={anchor} state={setAnchor} />
                 </header>
-                <main className="content min-w-0 flex-1 overflow-auto">
+                <main className="content min-w-0 flex-1 overflow-auto flex flex-col h-full">
                     <div className="appbar-spacer hidden" />
-                    <div className="w-full max-w-none p-4">
+                    <div className="w-full max-w-none p-4 flex-1 overflow-auto">
                         {renderComponent(props)}
-                        <div className="pt-4">
-                            <Footer
-                                prefix={() => <>Crafting with <Icon name="fa-heart" size="sm" color="#a1183f" /> at </>}
-                                suffix={() => " since " + platform.companyYear}
-                                linkText={platform.company}
-                                linkURL={platform.companyURL}
-                            />
-                        </div>
+                    </div>
+                    <div className="pt-4 border-t border-slate-200 shadow-md bg-white">
+                        <Footer
+                            prefix={() => <>Crafting with <Icon name="fa-heart" size="sm" color="#a1183f" /> at </>}
+                            suffix={() => " since " + platform.companyYear}
+                            linkText={platform.company}
+                            linkURL={platform.companyURL}
+                        />
                     </div>
                 </main>
             </div>

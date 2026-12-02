@@ -15,7 +15,7 @@ const appClasses = {
 
 const webClasses = {
   panel: 'rounded-lg border border-slate-200 bg-white shadow-sm',
-  grid: 'h-[calc(100vh-175px)] w-full overflow-auto bg-white',
+  grid: 'h-[calc(100vh-275px)] w-full overflow-auto bg-white',
   modal: 'absolute left-1/2 top-1/2 flex w-[min(400px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col rounded-md border border-slate-300 bg-white shadow-xl [&_h2]:mb-2 [&_h2]:w-full [&_h2]:border-b [&_h2]:px-3 [&_h2]:py-2',
   cardText: 'flex-1',
   cardIcons: 'text-4xl text-slate-300',
