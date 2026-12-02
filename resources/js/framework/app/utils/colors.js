@@ -1,3 +1,7 @@
+export const brandColor = '#a1183f';
+export const frameworkColor = '#7978e9';
+export const adminNavbarColor = '#7978e9';
+
 export const darken = (color, percentage) => {
     // Helper to clamp values between 0 and 255
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);

@@ -38,7 +38,7 @@ export const Frame = (props) => {
 }
 export const Card = (props) => {
     return (
-        <div className={`${columnSpans[props.xs] || 'col-span-12'} ${props.md ? responsiveSpans[props.md] : ''} ${props.lg ? largeSpans[props.lg] : ''} ${props.className || ''}`}>
+        <div className={`${columnSpans[props.xs] || 'col-span-12'} ${props.md ? responsiveSpans[props.md] : ''} ${props.lg ? largeSpans[props.lg] : ''} ${props.className || ''} bg-white rounded-md shadow-sm`}>
             {props.children}
         </div>
     );
@@ -46,7 +46,7 @@ export const Card = (props) => {
 
 export const Body = (props) => {
     const classes = useAppCSS();
-    const paperClass = `${classes.paper} ${props.height === "fixed" ? classes.fixedHeight : ''} ${props.className || ''}`;
+    const paperClass = `${classes.paper} ${props.height === "fixed" ? classes.fixedHeight : ''} ${props.className || ''} rounded-md shadow-sm p-4 flex flex-col justify-between ${props.style || ''}`;
     return (
         <section className={paperClass}>
             {props.children}

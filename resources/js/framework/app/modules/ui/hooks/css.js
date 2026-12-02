@@ -33,7 +33,7 @@ const webClasses = {
   breadcrumb: 'inline-flex items-center gap-2 rounded-full bg-[#281850] px-3 py-2 text-sm font-medium text-white',
   icon: 'mr-1 inline-block h-5 w-5',
   breadcrumbText: 'text-sm text-white no-underline hover:text-indigo-200',
-  coaster: 'border-l-4 app-primary-border',
+  coaster: 'border-l-2 app-primary-border',
   draggable: 'border-2 border-dashed border-slate-300 p-2.5 [&_p]:m-0',
   component: 'mt-2 flex gap-4',
   leftPanel: 'flex-[7]',

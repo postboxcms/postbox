@@ -200,7 +200,7 @@ const List = (props) => {
 
   return (
     <React.Fragment>
-      <div className={classes.header}>
+      <div className={`${classes.header}`}>
         <Title icon={Icon}>{title ? title : name}</Title>
         <ClassicButton
           onClick={() => addContent()}
