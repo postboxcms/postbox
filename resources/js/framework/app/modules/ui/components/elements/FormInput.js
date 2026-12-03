@@ -17,6 +17,7 @@ export default function FormInput(props) {
         name,
         label = "",
         fullWidth = true,
+        className = "",
     } = props;
     const classes = useWebCSS();
 
@@ -37,7 +38,7 @@ export default function FormInput(props) {
             onChange,
             placeholder,
             required,
-            className: `${classes.formInput} ${fullWidth ? 'w-full' : 'w-auto'}`,
+            className: `${classes.formInput} ${fullWidth ? 'w-full' : 'w-auto'} ${className}`,
         };
         switch (type) {
             case "text":

@@ -152,6 +152,7 @@ export const AddEditContent = ({ query, type }) => {
             value={generateFieldValue(field.field)}
             onChange={updateEntityData}
             variant="outlined"
+            className="px-3 pb-3"
             fullWidth
           />
         );
@@ -165,6 +166,7 @@ export const AddEditContent = ({ query, type }) => {
             onChange={updateEntityData}
             type="number"
             variant="outlined"
+            className="px-3 pb-3"
             fullWidth
           />
         );
@@ -178,6 +180,7 @@ export const AddEditContent = ({ query, type }) => {
             name={field.field}
             type="date"
             variant="outlined"
+            className="px-3 pb-3"
             fullWidth
           />
         );
@@ -194,11 +197,14 @@ export const AddEditContent = ({ query, type }) => {
             variant="outlined"
             fullWidth
             inputProps={field}
+            className="px-3 pb-3"
           />
         );
       case 'editor':
         return (
-          <React.Suspense fallback={<div className="p-3 text-sm text-slate-500">Loading editor...</div>}>
+          <React.Suspense
+            fallback={<div className="p-3 text-sm text-slate-500">Loading editor...</div>}
+          >
             <BoxEditor
               name={field.field}
               value={generateFieldValue(field.field)}
@@ -235,6 +241,7 @@ export const AddEditContent = ({ query, type }) => {
             fullWidth
             multiline
             rows={5}
+            className="px-3 pb-3"
           />
         );
       case 'checkbox':
@@ -332,6 +339,7 @@ export const AddEditContent = ({ query, type }) => {
             InputProps={{
               inputProps: { 'aria-label': field.label },
             }}
+            className="px-3 pb-3"
           />
         );
       case 'image':
@@ -358,20 +366,20 @@ export const AddEditContent = ({ query, type }) => {
           />
         );
       case 'password':
-        return <FormInput name={field.field} type="password" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="password" variant="outlined" fullWidth className="px-3 pb-3" />;
       case 'email':
-        return <FormInput name={field.field} type="email" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="email" variant="outlined" fullWidth className="px-3 pb-3" />;
       case 'url':
-        return <FormInput name={field.field} type="url" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="url" variant="outlined" fullWidth className="px-3 pb-3" />;
       case 'tel':
-        return <FormInput name={field.field} type="tel" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="tel" variant="outlined" fullWidth className="px-3 pb-3" />;
       case 'color':
-        return <FormInput name={field.field} type="color" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="color" variant="outlined" fullWidth className="px-3 pb-3" />;
       case 'hidden':
-        return <FormInput name={field.field} type="hidden" variant="outlined" fullWidth />;
+        return <FormInput name={field.field} type="hidden" variant="outlined" fullWidth className="px-3 pb-3" />;
       // Add more cases for other field types as needed
       default:
-        return <FormInput name={field.field} variant="outlined" fullWidth />;
+        return <FormInput name={field.field} variant="outlined" fullWidth className="px-3 pb-3" />;
     }
   };
 
@@ -599,17 +607,9 @@ export const AddEditContent = ({ query, type }) => {
           <div className={classes.component}>
             <div className={classes.leftPanel}>
               {leftCards.map((card, idx) => (
-                <Panel key={idx}>
+                <Panel key={idx} noPadding>
                   {/* Render field content here, e.g.: */}
-                  <Title
-                    style={{
-                      padding: '5px 10px',
-                      borderBotton: '',
-                      margin: 0,
-                      fontSize: '1rem',
-                    }}
-                    variant="normal"
-                  >
+                  <Title className="px-3 py-1 text-md border-b border-slate-200" variant="normal">
                     {ucfirst(card.alias || card.field)}
                   </Title>
                   {renderField(card)}
@@ -618,7 +618,7 @@ export const AddEditContent = ({ query, type }) => {
             </div>
             <div className={classes.rightPanel}>
               {rightCards.map((card, idx) => (
-                <Panel key={idx}>
+                <Panel key={idx} noPadding>
                   {/* Render field content here, e.g.: */}
                   <Title
                     style={{
