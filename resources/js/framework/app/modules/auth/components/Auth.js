@@ -60,7 +60,7 @@ export const Auth = () => {
                     <h1 className="mb-6 text-2xl font-semibold text-slate-900">Sign in</h1>
                     <form noValidate onSubmit={doLogin} className="w-full space-y-3">
                         <input
-                            className="app-primary-focus w-full rounded-md border border-slate-300 px-3 py-3 text-sm outline-none focus:ring-2"
+                            className="app-primary-focus w-full rounded-md border border-slate-300 px-3 py-3 text-sm outline-none focus:ring-0"
                             required
                             id="email"
                             placeholder="Email Address"
@@ -70,7 +70,7 @@ export const Auth = () => {
                             type="email"
                         />
                         <input
-                            className="app-primary-focus w-full rounded-md border border-slate-300 px-3 py-3 text-sm outline-none focus:ring-2"
+                            className="app-primary-focus w-full rounded-md border border-slate-300 px-3 py-3 text-sm outline-none focus:ring-0"
                             required
                             name="password"
                             placeholder="Password"

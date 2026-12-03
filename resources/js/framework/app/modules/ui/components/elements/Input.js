@@ -14,7 +14,7 @@ export const Input = (props) => {
     } = props;
     const { value, defaultValue, ...inputAttributes } = inputPropsRest;
     const formValue = value !== undefined ? { value } : { defaultValue };
-    const classes = `app-primary-focus ${fullWidth ? "w-full" : "w-auto"} rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring-2 ${className}`;
+    const classes = `app-primary-focus ${fullWidth ? "w-full" : "w-auto"} rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring-0 ${className}`;
     switch (type) {
         case "text":
             return <input {...inputAttributes} {...formValue} className={classes} type="text" />;

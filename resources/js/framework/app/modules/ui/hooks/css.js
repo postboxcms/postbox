@@ -40,7 +40,7 @@ const webClasses = {
   rightPanel: 'flex-[3]',
   tooltip: 'pt-2 text-sm',
   footerLink: 'app-primary-text',
-  formInput: 'm-0 w-full rounded-md bg-white text-sm text-slate-900 outline-none transition focus:ring-2',
+  formInput: 'm-0 w-full rounded-md bg-white text-sm text-slate-900 outline-none transition focus:ring-0',
   formOptions: 'flex items-center gap-2 [&_.label]:py-2',
   radioSwitch: 'my-2 ml-4',
   addEditWrapper: '[&_section]:border-0 [&_section]:px-4 [&_section]:py-4 [&_section]:text-left',
