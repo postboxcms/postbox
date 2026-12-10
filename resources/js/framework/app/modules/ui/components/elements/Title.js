@@ -6,7 +6,7 @@ import { useWebCSS } from '@app/hooks';
 export default function Title({variant, children, icon, ...props}) {
   const classes = useWebCSS();
   return (
-    <h2 {...props} className={`${variant !== "normal" ? classes.pageTitle : 'text-lg font-semibold text-slate-800'} ${props.className || ''}`}>
+    <h2 {...props} className={`${variant !== "normal" ? classes.pageTitle : 'text-lg font-semibold text-slate-500'} ${props.className || ''}`}>
       {icon && <FontAwesomeIcon size="lg" icon={icon} className="mr-2" />}
       {children}
     </h2>

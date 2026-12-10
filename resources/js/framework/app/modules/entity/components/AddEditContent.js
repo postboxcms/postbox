@@ -609,7 +609,7 @@ export const AddEditContent = ({ query, type }) => {
               {leftCards.map((card, idx) => (
                 <Panel key={idx} noPadding>
                   {/* Render field content here, e.g.: */}
-                  <Title className="px-3 py-1 text-md border-b border-slate-200" variant="normal">
+                  <Title className="px-3 py-2 text-sm border-b border-slate-200 text-slate-500" variant="normal">
                     {ucfirst(card.alias || card.field)}
                   </Title>
                   {renderField(card)}

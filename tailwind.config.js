@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const { frameworkColor, darken, lighten } = require('./resources/js/framework/app/utils/colors.js');
+
 module.exports = {
   content: ['./resources/**/*.{js,jsx,ts,tsx,blade.php}'],
   safelist: [
@@ -8,6 +10,12 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
+      },
+      colors: {
+        'framework-color': frameworkColor,
+        'framework-color-dark': darken(frameworkColor, 10),
+        'framework-color-light': lighten(frameworkColor, 40),
+        'framework-color-watermark': lighten(frameworkColor, 50),
       },
     },
   },

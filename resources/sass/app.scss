@@ -155,7 +155,7 @@ input.peer:checked + .app-primary-switch {
   color: $navbar-dark-color !important;
 }
 .app-nav-active {
-  background-color: var(--navbar-active-color) !important;
+  background: color-mix(in srgb, var(--navbar-active-color) 70%, transparent) !important;
 }
 .app-nav-item:hover {
   background-color: rgb(255 255 255 / 12%);

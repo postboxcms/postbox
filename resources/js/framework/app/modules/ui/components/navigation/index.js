@@ -25,7 +25,7 @@ export const MainItems = React.memo(({ navbar, sidebarExpanded = true }) => {
         <span
           className={`app-nav-item flex items-center gap-3 rounded-md px-3 py-2 ${!sidebarExpanded ? 'justify-center' : ''}`}
         >
-          <Icon name="fa-gauge-high" />
+          <Icon name="fa-home" />
           {sidebarExpanded && <span>Dashboard</span>}
         </span>
       </NavLink>
