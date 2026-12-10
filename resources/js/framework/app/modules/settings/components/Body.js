@@ -20,6 +20,7 @@ import ImageUploader from '@ui/components/ImageUploader';
 import Panel from '@ui/components/Panel';
 import Form from '@ui/components/Form';
 import Grid from '@ui/components/elements/Grid';
+import Tabs from '@ui/components/elements/Tabs';
 
 const Body = (props) => {
   const [title, setTitle] = React.useState('');
@@ -27,6 +28,7 @@ const Body = (props) => {
   const [isProductionReady, setIsProductionReady] = React.useState(false);
   const [image, setImage] = React.useState(null);
   const [selectedTheme, setSelectedTheme] = React.useState(null);
+  const [activeTab, setActiveTab] = React.useState('general');
 
   const websiteLogo = useSelector(getWebsiteLogo);
   const websiteName = useSelector(getWebsiteName);
@@ -41,8 +43,6 @@ const Body = (props) => {
   const pageIcon = 'gear';
 
   const getThemes = () => {
-    // renderThemes();
-    console.log('window.themes:', websiteAvailableThemes);
     return websiteAvailableThemes || [];
   };
 
@@ -95,6 +95,8 @@ const Body = (props) => {
     setSelectedTheme(websiteTheme);
   }, []);
 
+  const tabs = [{ key: 'general', label: 'General', icon: 'fa-hammer' }];
+
   return (
     <React.Fragment>
       <div className={`${classes.heading} ${classes.header}`}>
@@ -102,92 +104,108 @@ const Body = (props) => {
       </div>
       <Panel style={{ padding: '16px', margin: 'auto' }} className={classes.panel}>
         <Form onSubmit={saveSettings}>
-          <Grid container spacing={2} maxWidth="600px">
-            {/* Column for labels */}
-            <Grid item xs={12} sm={6} container justifyContent="flex-end" alignItems="center">
-              <p className="text-right">
-                Website Name
-              </p>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Input
-                name="name"
-                fullWidth
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} container justifyContent="flex-end" alignItems="center">
-              <p className="text-right">
-                Website Title
-              </p>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Input
-                name="title"
-                fullWidth
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-              />
-            </Grid>
+          <Tabs tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
 
-            <Grid item xs={12} sm={6} container justifyContent="flex-end" alignItems="center">
-              <p className="text-right">
-                Website Live?
-              </p>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <IOSSwitch
-                checked={isProductionReady}
-                onChange={(e) => setIsProductionReady(e.target.checked)}
-              />
-            </Grid>
+          {activeTab === 'general' && (
+            <>
+              <Grid container spacing={6} maxWidth="600px" className="my-4">
+                {/* Website Name */}
+                <Grid item xs={12} container alignItems="center">
+                  <Grid item xs={12} sm={3} self-center style={{ paddingRight: '5px' }}>
+                    <p className="m-0 text-right sm:text-right text-slate-600 font-medium leading-none">
+                      Website Name
+                    </p>
+                  </Grid>
+                  <Grid item xs={12} sm={9} self-center style={{ paddingLeft: '5px' }}>
+                    <Input
+                      name="name"
+                      fullWidth
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </Grid>
+                </Grid>
 
-            <Grid item xs={12} sm={6} container justifyContent="flex-end" alignItems="center">
-              <p className="text-right">
-                Website theme
-              </p>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Input
-                name="theme"
-                type="dropdown"
-                value={selectedTheme}
-                defaultValue={selectedTheme}
-                onChange={(e) => {
-                  setSelectedTheme(e.target.value);
-                }}
-                options={getThemes()}
-                fullWidth
-              />
-            </Grid>
+                {/* Website Title */}
+                <Grid item xs={12} container alignItems="center">
+                  <Grid item xs={12} sm={3} self-center style={{ paddingRight: '5px' }}>
+                    <p className="m-0 text-right sm:text-right text-slate-600 font-medium leading-none">
+                      Website Title
+                    </p>
+                  </Grid>
+                  <Grid item xs={12} sm={9} self-center style={{ paddingLeft: '5px' }}>
+                    <Input
+                      name="title"
+                      fullWidth
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                    />
+                  </Grid>
+                </Grid>
 
-            <Grid item xs={12} sm={6} container justifyContent="flex-end" alignItems="center">
-              <p className="text-right">
-                Website logo
-              </p>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <ImageUploader
-                placeholder={'/uploads/settings/' + websiteLogo}
-                uploadImage={(file) => setImage(file)}
-              />
-            </Grid>
-          </Grid>
-          <Grid container spacing={2} style={{ marginTop: '1px' }} maxWidth="600px">
-            <Grid
-              item
-              xs={12}
-              sm={6}
-              container
-              justifyContent="flex-end"
-              alignItems="center"
-            ></Grid>
-            <Grid item xs={12} sm={6}>
-              <SaveButton />
-            </Grid>
-          </Grid>
+                {/* Website Live? */}
+                <Grid item xs={12} container alignItems="center">
+                  <Grid item xs={12} sm={3} self-center style={{ paddingRight: '5px' }}>
+                    <p className="m-0 text-right sm:text-right text-slate-600 font-medium leading-none">
+                      Website Live?
+                    </p>
+                  </Grid>
+                  <Grid item xs={12} sm={9} self-center style={{ paddingLeft: '5px' }}>
+                    <IOSSwitch
+                      checked={isProductionReady}
+                      onChange={(e) => setIsProductionReady(e.target.checked)}
+                    />
+                  </Grid>
+                </Grid>
+
+                {/* Website theme */}
+                <Grid item xs={12} container alignItems="center">
+                  <Grid item xs={12} sm={3} self-center style={{ paddingRight: '5px' }}>
+                    <p className="m-0 text-right sm:text-right text-slate-600 font-medium leading-none">
+                      Website theme
+                    </p>
+                  </Grid>
+                  <Grid item xs={12} sm={9} self-center style={{ paddingLeft: '5px' }}>
+                    <Input
+                      name="theme"
+                      type="dropdown"
+                      value={selectedTheme}
+                      defaultValue={selectedTheme}
+                      onChange={(e) => {
+                        setSelectedTheme(e.target.value);
+                      }}
+                      options={getThemes()}
+                      fullWidth
+                    />
+                  </Grid>
+                </Grid>
+
+                {/* Website logo */}
+                <Grid item xs={12} container alignItems="center">
+                  <Grid item xs={12} sm={3} self-center style={{ paddingRight: '5px' }}>
+                    <p className="m-0 text-right sm:text-right text-slate-600 font-medium leading-none">
+                      Website logo
+                    </p>
+                  </Grid>
+                  <Grid item xs={12} sm={9} self-center style={{ paddingLeft: '5px' }}>
+                    <ImageUploader
+                      placeholder={'/uploads/settings/' + websiteLogo}
+                      uploadImage={(file) => setImage(file)}
+                    />
+                  </Grid>
+                </Grid>
+
+                {/* Save Button */}
+                <Grid item xs={12} sm={12} container justifyContent="center" alignItems="center">
+                  <Grid item sm={3}></Grid>
+                  <Grid item sm={9}>
+                    <SaveButton />
+                  </Grid>
+                </Grid>
+              </Grid>
+            </>
+          )}
         </Form>
       </Panel>
     </React.Fragment>
